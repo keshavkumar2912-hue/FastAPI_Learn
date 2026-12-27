@@ -57,14 +57,14 @@ def get_product(product_id: int, db: Session = Depends(get_db)):
     if product:
         return {"product": product}
     else:
-        return {"error": "Product not found"}
+        return {"error": "Product not found, get verb"}
 
 def get_product_by_id(product_id: int, db: Session = Depends(get_db)):
     print(f"Fetching product with ID: {product_id}")
     for product in products:
         if product.id == product_id:
             return product
-    return "product not found"
+    return {"error": "Product not found, get_product_by_id verb"}
 
 @app.post("/products")
 def create_product(product: Product, db: Session = Depends(get_db)):
@@ -82,7 +82,7 @@ def update_product(product_id: int, updated_product: Product, db: Session = Depe
             setattr(product, key, value)
         db.commit()
         return {"message": "Product updated successfully", "product": product}
-    return {"error": "Product not found"}   
+    return {"error": "Product not found, update verb"}   
 
 @app.delete("/products/{product_id}")
 def delete_product(product_id: int, db: Session = Depends(get_db)):
@@ -92,5 +92,4 @@ def delete_product(product_id: int, db: Session = Depends(get_db)):
         db.delete(product)
         db.commit()
         return {"message": "Product deleted successfully", "product": product}
-    return {"error": "Product not found"}
-        
+    return {"error": "Product not found, delete verb"}
